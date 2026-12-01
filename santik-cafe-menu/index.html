@@ -1,0 +1,628 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2f4a3a">
+<title>Santik Café Menu</title>
+<meta name="description" content="Santik Café, Pusat Islam UUM Sintok. Order from your table and send it by WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green: #2f4a3a;
+    --green-2: #3d5c49;
+    --sage: #9cb59f;
+    --sage-soft: #e3ebe1;
+    --cream: #f7f2e7;
+    --card: #fffdf8;
+    --ink: #1f2a23;
+    --muted: #66736a;
+    --line: #e4dccb;
+    --accent: #c99a3b;
+    --wa: #1fa855;
+    --radius: 16px;
+    --shadow: 0 6px 24px rgba(31, 42, 35, .08);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--cream); color: var(--ink);
+    font-family: "Poppins", system-ui, sans-serif; font-size: 15px; line-height: 1.5;
+    padding-bottom: calc(96px + env(safe-area-inset-bottom));
+  }
+  h1, h2, h3 { font-family: "Lora", Georgia, serif; margin: 0; }
+  button { font: inherit; cursor: pointer; }
+  .wrap { max-width: 640px; margin: 0 auto; padding: 0 16px; }
+
+  /* Header */
+  header.hero {
+    background: var(--green); color: var(--cream);
+    padding: 28px 0 22px; border-radius: 0 0 28px 28px;
+  }
+  .brand-kicker { font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: var(--sage); }
+  .hero h1 { font-size: 34px; font-weight: 700; letter-spacing: .01em; margin-top: 4px; }
+  .hero p { margin: 6px 0 0; color: #d9e3d6; font-size: 13.5px; }
+  .table-pill {
+    display: none; margin-top: 14px; background: rgba(255,255,255,.12);
+    border: 1px solid rgba(255,255,255,.2); color: var(--cream);
+    padding: 6px 12px; border-radius: 999px; font-size: 13px; font-weight: 500;
+  }
+  .table-pill.show { display: inline-block; }
+
+  /* Category nav */
+  nav.cats {
+    position: sticky; top: 0; z-index: 20; background: var(--cream);
+    border-bottom: 1px solid var(--line);
+  }
+  .cats-row { display: flex; gap: 8px; overflow-x: auto; padding: 12px 16px; scrollbar-width: none; max-width: 640px; margin: 0 auto; }
+  .cats-row::-webkit-scrollbar { display: none; }
+  .cat-btn {
+    flex: 0 0 auto; border: 1px solid var(--line); background: var(--card); color: var(--ink);
+    padding: 8px 14px; border-radius: 999px; font-size: 13.5px; font-weight: 500; white-space: nowrap;
+  }
+  .cat-btn.active { background: var(--green); color: var(--cream); border-color: var(--green); }
+  .group-label { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); align-self: center; padding: 0 2px 0 6px; flex: 0 0 auto; }
+
+  /* Sections */
+  section.menu-sec { padding-top: 26px; scroll-margin-top: 64px; }
+  .sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 4px; }
+  .sec-head h2 { font-size: 24px; color: var(--green); }
+  .sec-head .rm { font-size: 12px; color: var(--muted); }
+  .sec-note { color: var(--muted); font-size: 13px; margin: 2px 0 12px; }
+
+  .noodle-pick { display: flex; gap: 8px; flex-wrap: wrap; margin: 6px 0 14px; }
+  .noodle-pick button {
+    border: 1px solid var(--line); background: var(--card); padding: 7px 14px; border-radius: 999px; font-size: 13.5px;
+  }
+  .noodle-pick button.on { background: var(--sage-soft); border-color: var(--sage); color: var(--green); font-weight: 600; }
+
+  .item {
+    background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 14px 14px 12px; margin-bottom: 10px;
+  }
+  .item-top { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; }
+  .item-name { font-weight: 600; font-size: 15.5px; }
+  .item-desc { color: var(--muted); font-size: 13px; margin-top: 1px; }
+  .badge {
+    display: inline-block; font-size: 10.5px; font-weight: 600; letter-spacing: .04em;
+    padding: 2px 8px; border-radius: 999px; margin-left: 6px; vertical-align: 2px;
+  }
+  .badge.best { background: #f5e8c8; color: #7a5a17; }
+  .badge.new { background: var(--sage-soft); color: var(--green); }
+  .badge.hot { background: #fbe3d6; color: #8a3b14; }
+  .price { font-weight: 600; color: var(--green); white-space: nowrap; }
+
+  .opts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .opt, .add-btn {
+    display: inline-flex; align-items: center; gap: 6px; min-height: 40px;
+    border: 1.5px solid var(--sage); background: #fff; color: var(--green);
+    padding: 6px 12px; border-radius: 12px; font-size: 13.5px; font-weight: 500;
+    transition: transform .08s ease, background .15s ease;
+  }
+  .opt:active, .add-btn:active { transform: scale(.96); }
+  .opt b { font-weight: 600; }
+  .opt .qty-dot, .add-btn .qty-dot {
+    background: var(--green); color: #fff; border-radius: 999px; font-size: 11px;
+    min-width: 20px; height: 20px; display: inline-grid; place-items: center; padding: 0 6px;
+  }
+  .qty-dot[hidden] { display: none !important; }
+  .opt.in, .add-btn.in { background: var(--sage-soft); }
+  .add-btn { flex: 0 0 auto; }
+
+  .callout {
+    background: var(--sage-soft); border: 1px dashed var(--sage); border-radius: var(--radius);
+    padding: 12px 14px; font-size: 13.5px; color: var(--green); margin: 4px 0 12px;
+  }
+
+  footer.info { margin-top: 32px; padding: 22px 0 8px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
+  footer.info h3 { font-size: 18px; color: var(--green); margin-bottom: 6px; }
+  footer.info p { margin: 4px 0; }
+
+  /* Bottom cart bar */
+  .cart-bar {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
+    padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+    background: linear-gradient(to top, var(--cream) 70%, rgba(247,242,231,0));
+    transform: translateY(120%); transition: transform .25s ease;
+  }
+  .cart-bar.show { transform: none; }
+  .cart-bar button {
+    width: 100%; max-width: 608px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center;
+    background: var(--green); color: var(--cream); border: 0; border-radius: 16px;
+    padding: 15px 18px; font-weight: 600; font-size: 15px; box-shadow: var(--shadow);
+  }
+  .cart-count { background: var(--cream); color: var(--green); border-radius: 999px; padding: 1px 9px; font-size: 13px; margin-right: 8px; }
+
+  /* Sheet */
+  .backdrop { position: fixed; inset: 0; background: rgba(20, 28, 23, .45); z-index: 40; opacity: 0; pointer-events: none; transition: opacity .2s; }
+  .backdrop.show { opacity: 1; pointer-events: auto; }
+  .sheet {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; max-height: 92vh; display: flex; flex-direction: column;
+    background: var(--cream); border-radius: 24px 24px 0 0; transform: translateY(100%); transition: transform .28s ease;
+    max-width: 640px; margin: 0 auto;
+  }
+  .sheet.show { transform: none; }
+  .sheet-head { display: flex; justify-content: space-between; align-items: center; padding: 18px 16px 10px; }
+  .sheet-head h2 { font-size: 22px; color: var(--green); }
+  .icon-btn { border: 0; background: var(--sage-soft); color: var(--green); width: 36px; height: 36px; border-radius: 999px; font-size: 18px; line-height: 1; }
+  .sheet-body { overflow-y: auto; padding: 0 16px 8px; -webkit-overflow-scrolling: touch; }
+  .line { display: flex; gap: 10px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .line-main { flex: 1; min-width: 0; }
+  .line-name { font-weight: 500; }
+  .line-sub { color: var(--muted); font-size: 12.5px; }
+  .stepper { display: flex; align-items: center; gap: 2px; background: #fff; border: 1px solid var(--line); border-radius: 12px; }
+  .stepper button { border: 0; background: none; width: 34px; height: 34px; font-size: 18px; color: var(--green); }
+  .stepper span { min-width: 22px; text-align: center; font-weight: 600; }
+  .line-total { width: 64px; text-align: right; font-weight: 600; color: var(--green); }
+  .empty { text-align: center; color: var(--muted); padding: 28px 0; }
+
+  .field { margin-top: 16px; }
+  .field label { display: block; font-weight: 600; font-size: 13.5px; margin-bottom: 6px; }
+  .field input, .field textarea {
+    width: 100%; font: inherit; font-size: 16px; padding: 12px 14px; border-radius: 12px;
+    border: 1.5px solid var(--line); background: #fff; color: var(--ink);
+  }
+  .field textarea { min-height: 64px; resize: vertical; }
+  .field input:focus, .field textarea:focus { outline: none; border-color: var(--sage); }
+  .field.err input { border-color: #c0492b; }
+  .err-msg { color: #c0492b; font-size: 12.5px; margin-top: 4px; display: none; }
+  .field.err .err-msg { display: block; }
+
+  .sheet-foot { padding: 12px 16px calc(14px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: var(--cream); }
+  .total-row { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 10px; }
+  .total-row span { color: var(--muted); }
+  .total-row strong { font-family: "Lora", serif; font-size: 24px; color: var(--green); }
+  .wa-btn {
+    width: 100%; border: 0; border-radius: 16px; background: var(--wa); color: #fff;
+    padding: 15px; font-weight: 600; font-size: 15.5px; display: flex; gap: 10px; justify-content: center; align-items: center;
+  }
+  .wa-btn:disabled { background: #a9b8ad; }
+  .clear-btn { display: block; margin: 10px auto 0; background: none; border: 0; color: var(--muted); font-size: 13px; text-decoration: underline; }
+
+  .toast {
+    position: fixed; left: 50%; bottom: 96px; transform: translate(-50%, 20px); z-index: 60;
+    background: var(--ink); color: #fff; padding: 9px 16px; border-radius: 999px; font-size: 13px;
+    opacity: 0; pointer-events: none; transition: all .2s;
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  @media (min-width: 700px) {
+    .hero h1 { font-size: 40px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="brand-kicker">Pusat Islam · UUM Sintok</div>
+    <h1>Santik Café</h1>
+    <p>Choose your food, check your order, then send it to us on WhatsApp.</p>
+    <span class="table-pill" id="tablePill"></span>
+  </div>
+</header>
+
+<nav class="cats" aria-label="Menu categories">
+  <div class="cats-row" id="catNav"></div>
+</nav>
+
+<main class="wrap" id="menu"></main>
+
+<div class="wrap">
+  <footer class="info">
+    <h3>Santik Kayu Café</h3>
+    <p>Pusat Islam, UUM Sintok · 011-6068 9592</p>
+    <p>Sunday–Friday, 9:30 am–5 pm (closed Saturday)</p>
+    <p>COD to all Inasis, RM1–RM3 depending on distance (minimum order RM20)</p>
+    <p>Catering for events and programmes, packages from RM7 (air-conditioned dining hall included)</p>
+  </footer>
+</div>
+
+<div class="cart-bar" id="cartBar">
+  <button type="button" id="openCart">
+    <span><span class="cart-count" id="cartCount">0</span>View order</span>
+    <span id="cartBarTotal">RM0.00</span>
+  </button>
+</div>
+
+<div class="backdrop" id="backdrop"></div>
+<aside class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" aria-hidden="true">
+  <div class="sheet-head">
+    <h2 id="sheetTitle">Your order</h2>
+    <button class="icon-btn" type="button" id="closeCart" aria-label="Close">×</button>
+  </div>
+  <div class="sheet-body">
+    <div id="cartLines"></div>
+    <div class="field" id="whoField">
+      <label for="who">Table number or name</label>
+      <input id="who" type="text" inputmode="text" autocomplete="name" placeholder="e.g. Table 5 or Aina" maxlength="40">
+      <div class="err-msg">Please enter your table number or name.</div>
+    </div>
+    <div class="field">
+      <label for="note">Notes (optional)</label>
+      <textarea id="note" placeholder="e.g. less sugar, no chilli, takeaway" maxlength="200"></textarea>
+    </div>
+  </div>
+  <div class="sheet-foot">
+    <div class="total-row"><span>Total</span><strong id="sheetTotal">RM0.00</strong></div>
+    <button class="wa-btn" type="button" id="checkout">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.4-.2z"/></svg>
+      Send order on WhatsApp
+    </button>
+    <button class="clear-btn" type="button" id="clearCart">Clear order</button>
+  </div>
+</aside>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  // ===== SETTINGS: change these to update the app =====
+  var WHATSAPP_NUMBER = "601160689592"; // 011-6068 9592 in international format (no + or dashes)
+  var CAFE_NAME = "Santik Café";
+
+  // ===== MENU DATA (prices in RM) =====
+  // An item has either `price`, or `options` (a list of [label, price]).
+  // Badges: "best" = Best Seller, "new" = New, "hot" = Spicy.
+  var HP = function (hot, cold) { return [["Hot", hot], ["Iced", cold]]; };
+  var PROTEIN = function (a, b, c, d) { return [["Chicken/Beef", a], ["Mixed", b], ["Prawn/Squid", c], ["Seafood", d]]; };
+
+  var MENU = [
+    { group: "Food", id: "nasi", title: "Fried Rice & Mee", items: [
+      { name: "Nasi Goreng Biasa", price: 6 },
+      { name: "Nasi Goreng Cili Padi", price: 7, badge: "hot" },
+      { name: "Nasi Goreng Ayam", price: 10 },
+      { name: "Nasi Goreng Udang Special", price: 12 },
+      { name: "Mee Goreng Mamak", price: 8 }
+    ]},
+    { group: "Food", id: "spaghetti", title: "Spaghetti", items: [
+      { name: "Spaghetti Buttermilk Chicken", price: 11, desc: "Creamy buttermilk sauce" },
+      { name: "Spaghetti Buttermilk Prawn", price: 13 },
+      { name: "Spaghetti Carbonara Beef", price: 12 },
+      { name: "Spaghetti Carbonara Chicken", price: 12 },
+      { name: "Spaghetti Aglio Olio Chicken", price: 12 },
+      { name: "Spaghetti Aglio Olio Prawn", price: 13 },
+      { name: "Spaghetti Aglio Olio Special", price: 14 },
+      { name: "Fried Spaghetti Tomyam Chicken", price: 12, badge: "hot" },
+      { name: "Fried Spaghetti Tomyam Prawn", price: 13, badge: "hot" },
+      { name: "Fried Spaghetti Tomyam Seafood", price: 14, badge: "hot" }
+    ]},
+    { group: "Food", id: "mee", title: "Mee · Kuey Teow · Bihun · Maggi",
+      note: "1) Choose your noodle  2) Choose a flavour  3) Tap your protein.",
+      noodles: ["Mee", "Kuey Teow", "Bihun", "Maggi"],
+      items: [
+        { name: "Goreng Biasa", options: PROTEIN(7, 9, 8, 10) },
+        { name: "Tomyam (Goreng)", options: PROTEIN(8, 10, 9, 11), badge: "hot" },
+        { name: "Tomyam (Kuah)", options: PROTEIN(8, 10, 9, 11), badge: "hot" },
+        { name: "Hailam", options: PROTEIN(8, 10, 9, 11) },
+        { name: "Kungfu", options: PROTEIN(9, 11, 10, 12) },
+        { name: "Bandung", options: PROTEIN(9, 11, 10, 12) }
+      ]},
+    { group: "Food", id: "lauk", title: "Lauk",
+      callout: "Make it a SET: add plain rice +RM1.50 or fried rice +RM2.00 (see the bottom of this section).",
+      items: [
+        { name: "Chicken Buttermilk", price: 9, badge: "best", desc: "Crispy, creamy buttermilk sauce" },
+        { name: "Goreng Kunyit", options: PROTEIN(6, 8, 10, 12) },
+        { name: "Tomyam", options: PROTEIN(10, 12, 12, 13), badge: "hot" },
+        { name: "Paprik", options: PROTEIN(7, 8, 10, 12), badge: "hot" },
+        { name: "Daging Masak Merah", price: 6 },
+        { name: "Sotong Celup Tepung", price: 11 },
+        { name: "Udang Buttermilk", price: 12 },
+        { name: "Ayam Goreng Berempah", price: 9 },
+        { name: "Telur", options: [["Dadar", 1.5], ["Mata", 1.5]] },
+        { name: "Upgrade to SET", options: [["Plain rice", 1.5], ["Fried rice", 2]], desc: "Add rice to your lauk" }
+      ]},
+
+    { group: "Drinks", id: "frappe", title: "Frappe", badge: "best", items: [
+      { name: "Cappuccino Frappe", price: 6 },
+      { name: "Latte Frappe", price: 6 },
+      { name: "White Coffee Frappe", price: 6 },
+      { name: "Caramel Latte Frappe", price: 6.5 },
+      { name: "French Vanilla Frappe", price: 6 },
+      { name: "Vanilla Oreo Frappe", price: 6.5 },
+      { name: "Vanilla Strawberry Frappe", price: 6.5 },
+      { name: "Vanilla Caramel Frappe", price: 6.5 },
+      { name: "Mocha Frappe", price: 6 },
+      { name: "Chocolate Frappe", price: 6 },
+      { name: "Strawberry Frappe", price: 6 },
+      { name: "Strawberry Chocolate Frappe", price: 6.5 }
+    ]},
+    { group: "Drinks", id: "soda", title: "Soda Special", badge: "new", items: [
+      { name: "Virgin Mojito", price: 6 },
+      { name: "Lychee Mojito", price: 6 },
+      { name: "Lemon Mojito", price: 5.5 },
+      { name: "Strawberry Mojito", price: 5.5 },
+      { name: "Orange Mojito", price: 5.5 },
+      { name: "Blue Lagoon", price: 5.5 },
+      { name: "Bandung Soda", price: 6 },
+      { name: "Air Hutan", price: 7 }
+    ]},
+    { group: "Drinks", id: "buah", title: "Fresh Juice", items: [
+      { name: "Carrot Susu", price: 5.5, badge: "best" },
+      { name: "Apple", price: 5 },
+      { name: "Apple Asam Boi", price: 5.5 },
+      { name: "Fresh Orange", price: 5 },
+      { name: "Carrot", price: 5 }
+    ]},
+    { group: "Drinks", id: "coffee", title: "Coffee", items: [
+      { name: "Cappuccino", options: HP(4.5, 4) },
+      { name: "Latte", options: HP(4.5, 4) },
+      { name: "Caramel Latte", options: HP(4.5, 4) },
+      { name: "White Coffee", options: HP(4.5, 4) },
+      { name: "Mocha", options: HP(4.5, 4) }
+    ]},
+    { group: "Drinks", id: "minuman", title: "Teh, Sirap & More", items: [
+      { name: "Teh O", options: HP(1.3, 1.5) },
+      { name: "Teh O Limau", options: HP(1.5, 1.7) },
+      { name: "Teh O Laici", options: HP(3.0, 3.5) },
+      { name: "Teh O Lemon", options: HP(2.0, 2.2) },
+      { name: "Teh O Halia", options: HP(1.5, 1.7) },
+      { name: "Teh / Teh Tarik", options: HP(1.8, 2.0) },
+      { name: "Teh Madu", options: HP(1.8, 2.0) },
+      { name: "Teh Halia", options: HP(1.8, 2.0) },
+      { name: "Teh Ais Caramel", options: HP(2.0, 2.2) },
+      { name: "Teh Ais Cincau", options: HP(2.0, 2.2) },
+      { name: "Sirap", options: HP(1.3, 1.5) },
+      { name: "Sirap Limau", options: HP(1.5, 1.7) },
+      { name: "Sirap Bandung", options: HP(1.8, 2.0) },
+      { name: "Sirap Bandung Cincau", options: HP(2.2, 2.4) },
+      { name: "Nescafe O", options: HP(2.5, 2.7) },
+      { name: "Nescafe", options: HP(2.8, 3.0) },
+      { name: "Oren Sanquick", options: HP(2.3, 2.5) },
+      { name: "Oren Sanquick Susu", options: HP(2.8, 3.0) },
+      { name: "Laici", options: HP(2.8, 3.0) },
+      { name: "Limau", options: HP(1.3, 1.5) },
+      { name: "Limau Asam Boi", options: HP(1.5, 1.7) },
+      { name: "Lemon", options: HP(2.8, 3.0) },
+      { name: "Honey Lemon", options: HP(3.0, 3.2) }
+    ]}
+  ];
+
+  // ===== APP =====
+  var STORE_KEY = "santik-cart-v1";
+  var cart = {}; // key -> { name, variant, price (sen), qty }
+  var noodleChoice = MENU.filter(function (s) { return s.noodles; })[0].noodles[0];
+
+  var $ = function (id) { return document.getElementById(id); };
+  var sen = function (rm) { return Math.round(rm * 100); };
+  var fmt = function (s) { return (s / 100).toFixed(2); };
+  var esc = function (t) {
+    return String(t).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  };
+  var BADGE = { best: "⭐ BEST SELLER", new: "NEW", hot: "🌶️ Spicy" };
+
+  function load() {
+    try {
+      var raw = localStorage.getItem(STORE_KEY);
+      if (raw) { var c = JSON.parse(raw); if (c && typeof c === "object") cart = c; }
+    } catch (e) { cart = {}; }
+  }
+  function save() {
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(cart)); } catch (e) { /* storage unavailable */ }
+  }
+
+  function keyFor(name, variant) { return name + "||" + (variant || ""); }
+
+  function add(name, variant, priceRm) {
+    var k = keyFor(name, variant);
+    if (!cart[k]) cart[k] = { name: name, variant: variant || "", price: sen(priceRm), qty: 0 };
+    cart[k].qty += 1;
+    save(); render();
+    toast("Added: " + name + (variant ? " (" + variant + ")" : ""));
+  }
+  function change(k, d) {
+    if (!cart[k]) return;
+    cart[k].qty += d;
+    if (cart[k].qty <= 0) delete cart[k];
+    save(); render();
+  }
+
+  function totals() {
+    var count = 0, total = 0;
+    Object.keys(cart).forEach(function (k) { count += cart[k].qty; total += cart[k].qty * cart[k].price; });
+    return { count: count, total: total };
+  }
+
+  // Build menu once; quantities update in place.
+  function buildMenu() {
+    var nav = $("catNav"), main = $("menu"), lastGroup = "";
+    MENU.forEach(function (sec) {
+      if (sec.group !== lastGroup) {
+        var gl = document.createElement("span");
+        gl.className = "group-label"; gl.textContent = sec.group;
+        nav.appendChild(gl); lastGroup = sec.group;
+      }
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "cat-btn"; b.textContent = sec.title.split(" · ")[0];
+      b.dataset.target = sec.id;
+      b.addEventListener("click", function () {
+        var el = document.getElementById(sec.id);
+        window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 60, behavior: "smooth" });
+      });
+      nav.appendChild(b);
+
+      var s = document.createElement("section");
+      s.className = "menu-sec"; s.id = sec.id;
+      var html = '<div class="sec-head"><h2>' + esc(sec.title) +
+        (sec.badge ? ' <span class="badge ' + sec.badge + '">' + BADGE[sec.badge] + '</span>' : "") +
+        '</h2><span class="rm">RM</span></div>';
+      if (sec.note) html += '<p class="sec-note">' + esc(sec.note) + '</p>';
+      if (sec.noodles) {
+        html += '<div class="noodle-pick" role="radiogroup" aria-label="Choose noodle">' +
+          sec.noodles.map(function (n) {
+            return '<button type="button" role="radio" data-noodle="' + esc(n) + '">' + esc(n) + '</button>';
+          }).join("") + '</div>';
+      }
+      if (sec.callout) html += '<div class="callout">' + esc(sec.callout) + '</div>';
+
+      sec.items.forEach(function (it, i) {
+        var badge = it.badge ? ' <span class="badge ' + it.badge + '">' + BADGE[it.badge] + '</span>' : "";
+        var desc = it.desc ? '<div class="item-desc">' + esc(it.desc) + '</div>' : "";
+        var ref = sec.id + ":" + i;
+        if (it.options) {
+          html += '<div class="item"><div class="item-top"><div><div class="item-name">' + esc(it.name) + badge + '</div>' + desc + '</div></div><div class="opts">' +
+            it.options.map(function (o, j) {
+              return '<button type="button" class="opt" data-ref="' + ref + '" data-opt="' + j + '">' + esc(o[0]) + ' <b>' + fmt(sen(o[1])) + '</b><span class="qty-dot" hidden></span></button>';
+            }).join("") + '</div></div>';
+        } else {
+          html += '<div class="item"><div class="item-top"><div><div class="item-name">' + esc(it.name) + badge + '</div>' + desc +
+            '</div><button type="button" class="add-btn" data-ref="' + ref + '"><span class="price">' + fmt(sen(it.price)) + '</span> +<span class="qty-dot" hidden></span></button></div></div>';
+        }
+      });
+      s.innerHTML = html;
+      main.appendChild(s);
+    });
+
+    main.addEventListener("click", function (e) {
+      var nb = e.target.closest("[data-noodle]");
+      if (nb) { noodleChoice = nb.dataset.noodle; render(); return; }
+      var btn = e.target.closest("[data-ref]");
+      if (!btn) return;
+      var r = resolve(btn);
+      add(r.name, r.variant, r.price);
+    });
+  }
+
+  // Work out the cart name/variant/price for a button.
+  function resolve(btn) {
+    var p = btn.dataset.ref.split(":");
+    var sec = MENU.filter(function (s) { return s.id === p[0]; })[0];
+    var it = sec.items[+p[1]];
+    var name = sec.noodles ? noodleChoice + " " + it.name : it.name;
+    if (btn.dataset.opt !== undefined) {
+      var o = it.options[+btn.dataset.opt];
+      return { name: name, variant: o[0], price: o[1] };
+    }
+    return { name: name, variant: "", price: it.price };
+  }
+
+  function render() {
+    // Menu quantity dots
+    document.querySelectorAll("#menu [data-ref]").forEach(function (btn) {
+      var r = resolve(btn), c = cart[keyFor(r.name, r.variant)];
+      var dot = btn.querySelector(".qty-dot");
+      if (c) { dot.hidden = false; dot.textContent = c.qty; btn.classList.add("in"); }
+      else { dot.hidden = true; btn.classList.remove("in"); }
+    });
+    document.querySelectorAll("[data-noodle]").forEach(function (b) {
+      var on = b.dataset.noodle === noodleChoice;
+      b.classList.toggle("on", on); b.setAttribute("aria-checked", on ? "true" : "false");
+    });
+
+    var t = totals();
+    $("cartCount").textContent = t.count;
+    $("cartBarTotal").textContent = "RM" + fmt(t.total);
+    $("sheetTotal").textContent = "RM" + fmt(t.total);
+    $("cartBar").classList.toggle("show", t.count > 0);
+    $("checkout").disabled = t.count === 0;
+
+    var keys = Object.keys(cart);
+    $("cartLines").innerHTML = keys.length ? keys.map(function (k) {
+      var c = cart[k];
+      return '<div class="line"><div class="line-main"><div class="line-name">' + esc(c.name) + '</div>' +
+        '<div class="line-sub">' + (c.variant ? esc(c.variant) + " · " : "") + 'RM' + fmt(c.price) + ' each</div></div>' +
+        '<div class="stepper"><button type="button" data-k="' + esc(k) + '" data-d="-1" aria-label="Less">−</button><span>' + c.qty +
+        '</span><button type="button" data-k="' + esc(k) + '" data-d="1" aria-label="More">+</button></div>' +
+        '<div class="line-total">' + fmt(c.qty * c.price) + '</div></div>';
+    }).join("") : '<div class="empty">Your order is empty. Tap an item to add it.</div>';
+  }
+
+  function buildMessage() {
+    var who = $("who").value.trim(), note = $("note").value.trim();
+    var t = totals(), lines = [];
+    lines.push("*NEW ORDER · " + CAFE_NAME.toUpperCase() + "*");
+    lines.push("Table / Name: *" + who + "*");
+    lines.push("------------------------------");
+    Object.keys(cart).forEach(function (k) {
+      var c = cart[k];
+      lines.push(c.qty + "x " + c.name + (c.variant ? " (" + c.variant + ")" : "") + " = RM" + fmt(c.qty * c.price));
+    });
+    lines.push("------------------------------");
+    lines.push("*TOTAL: RM" + fmt(t.total) + "*");
+    if (note) lines.push("Notes: " + note);
+    return lines.join("\n");
+  }
+
+  function checkout() {
+    if (!totals().count) return;
+    var who = $("who").value.trim();
+    if (!who) { $("whoField").classList.add("err"); $("who").focus(); return; }
+    try { localStorage.setItem("santik-who", who); } catch (e) { /* ignore */ }
+    var url = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(buildMessage());
+    var w = window.open(url, "_blank");
+    if (!w) window.location.href = url;
+  }
+
+  function openSheet() {
+    $("toast").classList.remove("show");
+    $("sheet").classList.add("show"); $("backdrop").classList.add("show");
+    $("sheet").setAttribute("aria-hidden", "false");
+  }
+  function closeSheet() {
+    $("sheet").classList.remove("show"); $("backdrop").classList.remove("show");
+    $("sheet").setAttribute("aria-hidden", "true");
+  }
+
+  var toastTimer;
+  function toast(msg) {
+    var el = $("toast"); el.textContent = msg; el.classList.add("show");
+    clearTimeout(toastTimer); toastTimer = setTimeout(function () { el.classList.remove("show"); }, 1400);
+  }
+
+  // Highlight the category in view
+  function watchSections() {
+    if (!("IntersectionObserver" in window)) return;
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        document.querySelectorAll(".cat-btn").forEach(function (b) {
+          var on = b.dataset.target === en.target.id;
+          b.classList.toggle("active", on);
+          if (on && b.scrollIntoView) b.parentNode.scrollTo({ left: b.offsetLeft - 16, behavior: "smooth" });
+        });
+      });
+    }, { rootMargin: "-40% 0px -55% 0px" });
+    MENU.forEach(function (s) { io.observe(document.getElementById(s.id)); });
+  }
+
+  // Table from QR link, e.g. index.html?meja=5 or ?table=5
+  function prefillTable() {
+    var q = new URLSearchParams(window.location.search);
+    var tbl = (q.get("meja") || q.get("table") || "").trim().slice(0, 10);
+    if (tbl) {
+      $("who").value = "Table " + tbl;
+      $("tablePill").textContent = "Table " + tbl;
+      $("tablePill").classList.add("show");
+    } else {
+      try { var w = localStorage.getItem("santik-who"); if (w) $("who").value = w; } catch (e) { /* ignore */ }
+    }
+  }
+
+  $("openCart").addEventListener("click", openSheet);
+  $("closeCart").addEventListener("click", closeSheet);
+  $("backdrop").addEventListener("click", closeSheet);
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeSheet(); });
+  $("cartLines").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-k]"); if (b) change(b.dataset.k, +b.dataset.d);
+  });
+  $("who").addEventListener("input", function () { $("whoField").classList.remove("err"); });
+  $("checkout").addEventListener("click", checkout);
+  $("clearCart").addEventListener("click", function () {
+    if (window.confirm("Clear all items from your order?")) { cart = {}; save(); render(); }
+  });
+
+  load();
+  buildMenu();
+  prefillTable();
+  render();
+  watchSections();
+})();
+</script>
+</body>
+</html>
